@@ -11,9 +11,11 @@ chmod +x setup.sh
 ./setup.sh
 ```
 
-This script bootstraps Homebrew if needed, installs or updates the repo's command-line dependencies, sets up JetBrainsMono Nerd Font, Neovim, TPM, nvm, and Node LTS, and prints a short status report at the end.
+This script bootstraps Homebrew if needed, installs or updates the repo's command-line dependencies, stows the dotfiles, sets up JetBrainsMono Nerd Font, Neovim, TPM, nvm, and Node LTS, and prints a short status report at the end.
 
 The script writes shared PATH setup to `~/.profile.d/dotfiles-path.sh` and sources it from common shell startup files. The stowed `zsh/.zshrc` remains portable: Homebrew, the generated profile snippet, and `/opt/nvim-linux-x86_64/bin` are only loaded when they exist, so the same zsh config can be used on non-Debian or non-Homebrew systems.
+
+On Omarchy systems, `setup.sh` also stows the `omarchy` package. This installs a theme hook that generates `~/.config/starship.omarchy.toml` and `~/.config/tmux/omarchy-colors.conf` from the active Omarchy theme colors. Non-Omarchy systems skip that package and continue using the committed Starship and tmux Catppuccin-compatible defaults.
 
 ## Install All Dependencies Arch
 ```
@@ -117,4 +119,10 @@ For Ubuntu
 Run this when inside git directory
 ```
 stow lazygit nvim starship tmux zsh
+```
+
+For Omarchy systems, include the optional Omarchy integration:
+```
+stow omarchy
+~/.config/omarchy/bin/sync-terminal-theme
 ```

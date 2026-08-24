@@ -275,6 +275,17 @@ install_tpm() {
   XDG_CONFIG_HOME="$script_dir/tmux/.config" TMUX_PLUGIN_MANAGER_PATH="$(dirname "$tpm_dir")" "$tpm_dir/bin/install_plugins"
 }
 
+stow_dotfiles() {
+  local packages=(lazygit nvim starship tmux zsh)
+
+  if command -v omarchy >/dev/null 2>&1 || [ -d "$HOME/.config/omarchy" ]; then
+    packages+=(omarchy)
+  fi
+
+  log "Stowing dotfiles: ${packages[*]}"
+  stow --dir "$script_dir" --target "$HOME" "${packages[@]}"
+}
+
 install_nvim() {
   log "Installing Neovim"
 
@@ -421,6 +432,7 @@ main() {
   ensure_homebrew
   remove_non_brew_packages
   install_brew_packages
+  stow_dotfiles
   ensure_zsh_path
   install_nerd_font
   install_fzf

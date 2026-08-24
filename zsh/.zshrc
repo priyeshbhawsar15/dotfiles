@@ -21,6 +21,9 @@ fi
 #eval "$(oh-my-posh init zsh --config $HOME/.config/ohmyposh/catppuccin_mocha_custom.omp.json)"
 
 # Load Starship
+if [ -r "$HOME/.config/starship.omarchy.toml" ]; then
+  export STARSHIP_CONFIG="$HOME/.config/starship.omarchy.toml"
+fi
 eval "$(starship init zsh)"
 
 #zinit plugin manager
@@ -99,3 +102,4 @@ fi
 
 # Rofi theme selector
 export PATH=$HOME/.config/rofi/scripts:$PATH
+
